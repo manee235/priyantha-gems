@@ -78,7 +78,7 @@ export default function App() {
 
       // ring 1: hero to box
       const B = m ? [121, 377, 340] : [108, 24, 888],
-        P = m ? [195, 520, 310] : [720, 555, 740],
+        P = m ? [195, 490, 320] : [720, 505, 760],
         r = cubic(sub(uA, 0.03, 0.66))
       const w = mix(P[2], (721 / 2048) * B[2], r)
       place(

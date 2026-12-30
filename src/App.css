@@ -6,7 +6,7 @@ section,.top{position:fixed;inset:0;overflow:hidden}
 .f{position:absolute;width:1440px;height:900px;transform-origin:0 0;transform:translate(var(--ox),var(--oy)) scale(var(--s))}
 .f>*,.abs,.card3d>*,.hand img{position:absolute}
 .full,.glow,.refl,.hand img{position:absolute;inset:0;width:100%;height:100%}
-.ghost{top:88px;left:46px;right:46px;text-align:center;font:300 156px/0.95 'Poppins',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#1c1e24}
+.ghost{top:135px;left:24px;right:24px;text-align:center;font:800 228px/0.9 'Poppins',sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(180deg,rgba(28,30,36,.24) 0%,rgba(28,30,36,.09) 60%,rgba(28,30,36,.03) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7);filter:drop-shadow(0 14px 36px rgba(17,24,39,.09));user-select:none}
 .hero-panel{left:46px;right:46px;top:372px;bottom:0;background:transparent}
 .hero-left{position:absolute;left:84px;top:114px;width:300px;font-family:'Poppins',sans-serif}
 .hero-left p{font-size:15px;line-height:1.65;color:#2b2e35}
@@ -66,7 +66,7 @@ nav[data-r="nav"].nav-dark .nav-right a:last-child{background:#b89b5e;color:#fff
 .tubelight-glow-md{position:absolute;width:calc(32px*var(--s));height:calc(20px*var(--s));background:rgba(184,155,94,.28);border-radius:999px;filter:blur(8px);top:calc(-4px*var(--s));left:0}
 .tubelight-glow-sm{position:absolute;width:calc(16px*var(--s));height:calc(14px*var(--s));background:rgba(184,155,94,.35);border-radius:999px;filter:blur(5px);top:0;left:calc(8px*var(--s))}
 .mob .f{width:390px;height:844px}
-.mob .ghost{top:84px;left:16px;right:16px;font-size:56px}
+.mob .ghost{top:128px;left:12px;right:12px;font-size:72px;-webkit-text-stroke:1px rgba(255,255,255,.65)}
 .mob .hero-panel{left:16px;right:16px;top:178px}
 .mob .hero-left{left:18px;right:18px;top:24px;width:auto}
 .mob .hero-left p{font-size:13px;line-height:1.5}

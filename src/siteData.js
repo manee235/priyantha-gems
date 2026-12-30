@@ -4,7 +4,7 @@ const p =
 export const SITE = {
   ghost: 'Sapphires',
   tagline: 'Ceylon blue sapphires, since 1970',
-  headline: 'CEYL\nON B\nLUE\nMAGIC\nSTONE',
+  headline: 'CEYLON\nBLUE\nMAGIC\nSTONE',
   gems: 'Blue Sapphires.\nRubies.\nSpinels.\nPadparadschas.\nAlexandrites.\nChrysoberyl.\nMadagascar Treasures.\nBurmese Treasures.\nMozambique Treasures.',
   card1: 'Sapphire',
   card1sub: 'Finest quality',

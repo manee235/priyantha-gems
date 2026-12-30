@@ -343,7 +343,7 @@ export default function App() {
           <img className="ringbox" src={img('box', 1200)} alt="Sapphire ring in a velvet box" />
           <h1>
             {S.headline.split('\n').map((l, i) => (
-              <span key={i} className={'line' + (i === 1 || i === 2 ? ' blue' : '')}>
+              <span key={i} className={'line' + (i === 1 ? ' blue' : '')}>
                 {l}
               </span>
             ))}

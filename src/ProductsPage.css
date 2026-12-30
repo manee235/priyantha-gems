@@ -63,3 +63,18 @@ html:has(.products-page),html:has(.products-page) body{height:auto;overflow:auto
 .shop-buy{flex-wrap:nowrap;justify-content:space-between;align-items:center}
 .shop-price{display:inline-flex;align-items:center;height:38px;padding:0 12px;white-space:nowrap;min-width:0}
 .shop-buy button.buy-icon{flex:0 0 38px;margin-left:0}
+
+/* hide the row scrollbar, keep side scrolling */
+.products-page .shop-line .shop-grid{scrollbar-width:none}
+.products-page .shop-line .shop-grid::-webkit-scrollbar{display:none}
+
+/* phone filters: swipeable categories, then search and sort on one row */
+.shop-filters button,.shop-filters input,.shop-filters select{height:40px}
+@media(max-width:700px){
+.shop-filters{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.shop-filters div{grid-column:1/-1;min-width:0;margin:0 -14px;padding:0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.shop-filters div::-webkit-scrollbar{display:none}
+.shop-filters button{flex:0 0 auto}
+.shop-filters input,.shop-filters select{width:100%;min-width:0;font-size:16px}
+.shop-filters select{max-width:150px}
+}

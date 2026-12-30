@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Home, User, Gem } from 'lucide-react'
+import { Home, User, Gem, Menu, X } from 'lucide-react'
 import { SITE as S } from './siteData.js'
 import { TubelightNavBar } from './components/ui/tubelight-navbar.jsx'
-import BorderGlow from './components/ui/BorderGlow.jsx'
 import FooterNavigation from './sections/footer-navigation/App.jsx'
 import './sections/footer-navigation/style.css'
 
@@ -24,6 +23,7 @@ export default function App() {
   const root = useRef()
   const api = useRef({})
   const [navTheme, setNavTheme] = useState('light')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const el = (n) => root.current.querySelector('[data-r="' + n + '"]')
@@ -322,20 +322,36 @@ export default function App() {
     <div ref={root}>
       <section data-r="s0" className="hero-light">
         <div className="f">
-          <div data-r="ghost" className="ghost-glow-wrap in">
-            <BorderGlow
-              edgeSensitivity={25}
-              glowColor="215 95 62"
-              backgroundColor="#070d1c"
-              borderRadius={32}
-              glowRadius={42}
-              glowIntensity={1.2}
-              coneSpread={25}
-              animated={true}
-              colors={['#38bdf8', '#2563eb', '#60a5fa']}
-            >
-              <div className="ghost-script">{S.ghost}</div>
-            </BorderGlow>
+          <div
+            data-r="ghost"
+            className="ghost-bebas in"
+            onPointerMove={(e) => {
+              const letters = e.currentTarget.querySelectorAll('.ghost-letter')
+              letters.forEach((el) => {
+                const rect = el.getBoundingClientRect()
+                const cx = rect.left + rect.width / 2
+                const cy = rect.top + rect.height / 2
+                const dx = e.clientX - cx
+                const dy = e.clientY - cy
+                const dist = Math.hypot(dx, dy)
+                const maxR = Math.max(rect.width, rect.height) * 1.15
+                const prox = Math.max(0, Math.min(1, 1 - dist / maxR))
+                const deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90
+                el.style.setProperty('--lp', prox.toFixed(3))
+                el.style.setProperty('--la', `${deg < 0 ? deg + 360 : deg}deg`)
+              })
+            }}
+            onPointerLeave={(e) => {
+              e.currentTarget
+                .querySelectorAll('.ghost-letter')
+                .forEach((el) => el.style.setProperty('--lp', '0'))
+            }}
+          >
+            {S.ghost.split('').map((ch, idx) => (
+              <span key={idx} className="ghost-letter" data-char={ch}>
+                {ch}
+              </span>
+            ))}
           </div>
           <div className="hero-panel">
             <div data-r="heroLeft" className="hero-left in">
@@ -454,7 +470,55 @@ export default function App() {
           <a href={site + 'contact-us.html'}>Contact Us</a>
           <a href={'mailto:' + S.email}>Enquire</a>
         </div>
+        <button
+          type="button"
+          className="mob-menu-btn in"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen((v) => !v)}
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </nav>
+
+      {mobileMenuOpen && (
+        <div className="mob-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
+          <aside className="mob-drawer" aria-label="Mobile navigation" onClick={(e) => e.stopPropagation()}>
+            <div className="mob-drawer-head">
+              <img src="/Priyantha%20Gems%20Gold%20Emblem.png" alt={S.title} />
+              <button type="button" className="mob-drawer-close" aria-label="Close menu" onClick={() => setMobileMenuOpen(false)}>
+                <X size={20} />
+              </button>
+            </div>
+            <div className="mob-drawer-links">
+              <a
+                href={site + 'index.html'}
+                onClick={(e) => {
+                  e.preventDefault()
+                  setMobileMenuOpen(false)
+                  api.current.goTop?.()
+                }}
+              >
+                <Home size={17} /> Home
+              </a>
+              <a href={site + 'about-us.html'} onClick={() => setMobileMenuOpen(false)}>
+                <User size={17} /> About Us
+              </a>
+              <a href={site + 'products.html'} onClick={() => setMobileMenuOpen(false)}>
+                <Gem size={17} /> Products
+              </a>
+            </div>
+            <div className="mob-drawer-actions">
+              <a className="mob-btn-dark" href={site + 'contact-us.html'} onClick={() => setMobileMenuOpen(false)}>
+                Contact Us
+              </a>
+              <a className="mob-btn-gold" href={'mailto:' + S.email} onClick={() => setMobileMenuOpen(false)}>
+                Enquire
+              </a>
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   )
 }

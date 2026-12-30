@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
-export function TubelightNavBar({ items, theme = 'light', className = '' }) {
-  const [activeTab, setActiveTab] = useState(items[0]?.name ?? '')
+export function TubelightNavBar({ items, theme = 'light', className = '', activeItem }) {
+  const [activeTab, setActiveTab] = useState(activeItem ?? items[0]?.name ?? '')
 
   return (
     <div className={`tubelight-nav ${theme === 'dark' ? 'is-dark' : 'is-light'} ${className}`}>

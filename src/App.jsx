@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Home, User, Gem } from 'lucide-react'
 import { SITE as S } from './siteData.js'
 import { TubelightNavBar } from './components/ui/tubelight-navbar.jsx'
+import BorderGlow from './components/ui/BorderGlow.jsx'
 import FooterNavigation from './sections/footer-navigation/App.jsx'
 import './sections/footer-navigation/style.css'
 
@@ -321,8 +322,20 @@ export default function App() {
     <div ref={root}>
       <section data-r="s0" className="hero-light">
         <div className="f">
-          <div data-r="ghost" className="ghost in">
-            {S.ghost}
+          <div data-r="ghost" className="ghost-glow-wrap in">
+            <BorderGlow
+              edgeSensitivity={25}
+              glowColor="215 95 62"
+              backgroundColor="#070d1c"
+              borderRadius={32}
+              glowRadius={42}
+              glowIntensity={1.2}
+              coneSpread={25}
+              animated={true}
+              colors={['#38bdf8', '#2563eb', '#60a5fa']}
+            >
+              <div className="ghost-script">{S.ghost}</div>
+            </BorderGlow>
           </div>
           <div className="hero-panel">
             <div data-r="heroLeft" className="hero-left in">

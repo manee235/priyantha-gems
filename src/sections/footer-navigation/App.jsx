@@ -12,7 +12,7 @@ const IconLink = ({ item }) => (
   </a>
 )
 
-export default function App() {
+export default function App({ onBackToTop }) {
   const [privacy, setPrivacy] = useState(false)
   const [optOut, setOptOut] = useState(false)
   const privacyButton = useRef()
@@ -26,47 +26,59 @@ export default function App() {
       <nav aria-label="Footer">
         <div className="navigation-row">
           <div className="logo-column">
-            <IconLink item={data.icons[0]} />
-          </div>
-          {data.cols.map((col) => (
-            <div className="column" key={col.title}>
-              <h2>{col.title}</h2>
-              <ul>
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={link.target}
-                      rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-                {col.title === 'Client Care' && (
-                  <li>
-                    <button ref={privacyButton} onClick={() => setPrivacy(!privacy)}>
-                      Your Privacy Choices
-                    </button>
-                  </li>
-                )}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="secondary-row">
-          <div className="secondary-column">
+            <a href={data.icons[0].href} target={data.icons[0].target} rel="noopener noreferrer" aria-label="Priyantha Gems">
+              <img src={data.icons[0].src} alt="Priyantha Gems" />
+            </a>
+            <p className="brand-summary">
+              Sri Lanka’s premier exporter of fine, natural Ceylon gemstones since 1970.
+            </p>
+            <a className="footer-cta" href="mailto:info@priyanthagems.com">
+              Enquire Now
+            </a>
             <div className="socials">
               {data.icons.slice(1, 6).map((item) => (
                 <IconLink key={item.label} item={item} />
               ))}
             </div>
           </div>
-          <div className="secondary-column" />
-          <div className="secondary-column" />
-          <div className="secondary-column" />
+
+          <div className="columns-grid">
+            {data.cols.map((col) => (
+              <div className="column" key={col.title}>
+                <h2>{col.title}</h2>
+                <ul>
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target={link.target}
+                        rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p className="copyright">© {new Date().getFullYear()} Priyantha Gems. All rights reserved.</p>
+          <div className="footer-bottom-actions">
+            <button ref={privacyButton} className="privacy-trigger" onClick={() => setPrivacy(!privacy)}>
+              Your Privacy Choices
+            </button>
+            {onBackToTop && (
+              <button className="back-to-top" onClick={onBackToTop}>
+                Back to top ↑
+              </button>
+            )}
+          </div>
         </div>
       </nav>
+
       {privacy && (
         <aside className="privacy-panel" aria-label="Do Not Sell or Share My Personal Information">
           <div className="privacy-heading">

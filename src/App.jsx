@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Home, User, Gem } from 'lucide-react'
 import { SITE as S } from './siteData.js'
+import { TubelightNavBar } from './components/ui/tubelight-navbar.jsx'
 import FooterNavigation from './sections/footer-navigation/App.jsx'
 import './sections/footer-navigation/style.css'
 
@@ -20,6 +22,7 @@ const DUR = [1.9, 0.75, 0.5, 3.45, 0.7]
 export default function App() {
   const root = useRef()
   const api = useRef({})
+  const [navTheme, setNavTheme] = useState('light')
 
   useEffect(() => {
     const el = (n) => root.current.querySelector('[data-r="' + n + '"]')
@@ -170,6 +173,7 @@ export default function App() {
       const nav = pos <= 1 ? 1 - sub(uA, 0, 0.25) : pos <= 2 ? 0 : pos <= 3 ? c : 1 - sub(uD, 0, 0.2)
       css('nav', { opacity: nav, pointerEvents: nav > 0.5 ? 'auto' : 'none' })
       el('nav').className = pos < 1.5 ? 'nav-light' : 'nav-dark'
+      setNavTheme(pos < 1.5 ? 'light' : 'dark')
       if (pos > 0.01) css('tilt', { transform: 'none' })
     }
 
@@ -210,7 +214,16 @@ export default function App() {
       raf = requestAnimationFrame(tick)
     }
 
-    api.current = { step, open: () => pos === 2 && step(1) }
+    api.current = {
+      step,
+      open: () => pos === 2 && step(1),
+      goTop: () => {
+        pos = 0
+        busy = false
+        queued = 0
+        render()
+      },
+    }
 
     let armed = true,
       prev = 0,
@@ -375,7 +388,7 @@ export default function App() {
 
       <section data-r="s4" className="dark">
         <div className="footer-navigation-root">
-          <FooterNavigation />
+          <FooterNavigation onBackToTop={() => api.current.goTop?.()} />
         </div>
       </section>
 
@@ -396,16 +409,15 @@ export default function App() {
       </div>
 
       <nav data-r="nav" className="nav-light">
-        <div className="nav-group in">
-          {[
-            ['Home', 'index'],
-            ['About Us', 'about-us'],
-            ['Products', 'products'],
-          ].map(([t, p]) => (
-            <a key={p} href={site + p + '.html'}>
-              {t}
-            </a>
-          ))}
+        <div className="nav-left in">
+          <TubelightNavBar
+            theme={navTheme}
+            items={[
+              { name: 'Home', url: site + 'index.html', icon: Home, onClick: () => api.current.goTop?.() },
+              { name: 'About Us', url: site + 'about-us.html', icon: User },
+              { name: 'Products', url: site + 'products.html', icon: Gem },
+            ]}
+          />
         </div>
         <a className="nav-brand in" href={site + 'index.html'}>
           <img src="/Priyantha%20Gems%20Gold%20Emblem.png" alt={S.title} />

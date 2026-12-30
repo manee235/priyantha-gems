@@ -7,14 +7,14 @@ section,.top{position:fixed;inset:0;overflow:hidden}
 .f>*,.abs,.card3d>*,.hand img{position:absolute}
 .full,.glow,.refl,.hand img{position:absolute;inset:0;width:100%;height:100%}
 .ghost{top:88px;left:46px;right:46px;text-align:center;font:300 170px/0.92 'Cormorant Garamond','Playfair Display',Georgia,serif;letter-spacing:.02em;text-transform:uppercase;color:#1c1e24}
-.hero-panel{left:46px;right:46px;top:372px;bottom:0;background:#eceef0}
+.hero-panel{left:46px;right:46px;top:372px;bottom:0;background:transparent}
 .hero-left{position:absolute;left:84px;top:114px;width:300px;font-family:'Inter',system-ui,-apple-system,sans-serif}
 .hero-left p{font-size:15px;line-height:1.65;color:#2b2e35}
 .hero-left strong{font-weight:600;color:#111}
 .about-link{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;text-decoration:none}
 .about-link:hover{opacity:.65}
 .hero-right{position:absolute;right:112px;top:98px;width:168px;text-align:center}
-.thumb-card{width:168px;height:168px;background:#e3e5e8;border-radius:4px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center}
+.thumb-card{width:168px;height:168px;background:transparent;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .thumb-card img{width:88%;height:88%;object-fit:contain}
 .thumb-label{margin-top:16px;font:400 13px/1.2 'Cormorant Garamond','Playfair Display',serif;letter-spacing:.12em;text-transform:uppercase;color:#2b2e35}
 .plus-btn{margin-top:22px;width:54px;height:54px;border-radius:50%;border:none;background:#fff;color:#111;font-size:22px;font-weight:300;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
@@ -37,7 +37,8 @@ nav{position:fixed;z-index:9;top:calc(22px*var(--s));left:calc(46px*var(--s));ri
 nav a{text-decoration:none;font-size:calc(12px*var(--s));font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:opacity .2s}
 nav .nav-group{display:flex;align-items:center;gap:calc(28px*var(--s))}
 nav .nav-right{justify-content:flex-end}
-nav .nav-brand{font-size:calc(16px*var(--s));font-weight:500;letter-spacing:.08em;text-align:center}
+nav .nav-brand{display:flex;align-items:center;justify-content:center}
+nav .nav-brand img{height:calc(54px*var(--s));width:auto;display:block}
 nav.nav-light a{color:#111;opacity:.85}nav.nav-light a:hover{opacity:1}
 nav.nav-dark a{color:#fff;opacity:.85}nav.nav-dark a:hover{opacity:1}
 .mob .f{width:390px;height:844px}
@@ -54,7 +55,8 @@ nav.nav-dark a{color:#fff;opacity:.85}nav.nav-dark a:hover{opacity:1}
 .mob h1{left:22px;top:74px;font-size:56px}.mob .ct{top:30px}.mob .ct h3{font-size:36px}
 .mob .text{left:22px;top:58px;width:346px}.mob h2{font-size:34px}.mob .text p{font-size:14px;margin:14px 0}.mob address{margin-top:12px;padding-top:8px;font-size:11px}
 .mob nav{top:calc(14px*var(--s));left:calc(16px*var(--s));right:calc(16px*var(--s));grid-template-columns:1fr}
-.mob nav .nav-brand{order:-1;margin-bottom:calc(6px*var(--s));font-size:calc(14px*var(--s))}
+.mob nav .nav-brand{order:-1;margin-bottom:calc(6px*var(--s))}
+.mob nav .nav-brand img{height:calc(40px*var(--s))}
 .mob nav .nav-group{justify-content:center;gap:calc(14px*var(--s))}
 .mob nav .nav-right{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -399,7 +399,7 @@ export default function App() {
           ))}
         </div>
         <a className="nav-brand in" href={site + 'index.html'}>
-          {S.title}
+          <img src="/Priyantha%20Gems%20Gold%20Emblem.png" alt={S.title} />
         </a>
         <div className="nav-group nav-right in">
           <a href={site + 'contact-us.html'}>Contact Us</a>

@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { SITE as S } from './siteData.js'
+import FooterNavigation from './sections/footer-navigation/App.jsx'
+import './sections/footer-navigation/style.css'
 
 const img = (k, w) =>
   S[k].includes('cloudfront.net')
@@ -13,7 +15,7 @@ const cubic = (t) => 1 - (1 - t) ** 3
 const quad = (t) => 1 - (1 - t) ** 2
 const expo = (t) => (t >= 1 ? 1 : t <= 0 ? 0 : 1 - 2 ** (-10 * t))
 const inout = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
-const DUR = [1.9, 0.75, 0.5, 3.45]
+const DUR = [1.9, 0.75, 0.5, 3.45, 0.7]
 
 export default function App() {
   const root = useRef()
@@ -57,12 +59,13 @@ export default function App() {
         root.current.style.setProperty(k, v)
       }
 
-      const [uA, uB, uC, uD] = [0, 1, 2, 3].map((i) => clamp(pos - i))
+      const [uA, uB, uC, uD, uE] = [0, 1, 2, 3, 4].map((i) => clamp(pos - i))
       const a = cubic(sub(uA, 0, 0.63)),
         b = cubic(uB),
         c = expo(uC),
-        d = quad(sub(uD, 0, 0.52))
-      const Y = [-vh * a, vh * (1 - a) - vh * b, vh * (1 - b) - vh * d, vh * (1 - d)]
+        d = quad(sub(uD, 0, 0.52)),
+        f = quad(uE)
+      const Y = [-vh * a, vh * (1 - a) - vh * b, vh * (1 - b) - vh * d, vh * (1 - d) - vh * f, vh * (1 - f)]
       Y.forEach((y, i) =>
         css('s' + i, {
           transform: `translate3d(0,${y}px,0)`,
@@ -176,7 +179,7 @@ export default function App() {
         queued = dir
         return
       }
-      if (to < 0 || to > 4 || !Number.isInteger(to)) return
+      if (to < 0 || to > 5 || !Number.isInteger(to)) return
       const wait = 1100 - (performance.now() - last)
       if (wait > 0) {
         queued = dir
@@ -367,6 +370,12 @@ export default function App() {
               <a href={'mailto:' + S.email}>{S.email}</a>
             </address>
           </div>
+        </div>
+      </section>
+
+      <section data-r="s4" className="dark">
+        <div className="footer-navigation-root">
+          <FooterNavigation />
         </div>
       </section>
 

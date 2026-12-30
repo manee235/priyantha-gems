@@ -1,0 +1,192 @@
+{
+  "cols": [
+    {
+      "title": "Gemstones",
+      "links": [
+        {
+          "label": "Blue Sapphires",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Rubies",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Spinels",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Padparadschas",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Alexandrites",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Chrysoberyl",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Madagascar Treasures",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Burmese & Mozambique",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        }
+      ]
+    },
+    {
+      "title": "Craftsmanship",
+      "links": [
+        {
+          "label": "Ceylon Origin",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Precision Cutting",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Master Polishing",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Ethical Sourcing",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Natural & Untreated",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Export Quality",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "About Priyantha Gems",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Heritage Since 1970",
+          "href": "https://www.priyanthagems.com/about-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Our Collection",
+          "href": "https://www.priyanthagems.com/products.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Colombo Showroom",
+          "href": "https://www.priyanthagems.com/contact-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Contact Us",
+          "href": "https://www.priyanthagems.com/contact-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Enquire Now",
+          "href": "mailto:info@priyanthagems.com",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "title": "Client Care",
+      "links": [
+        {
+          "label": "520, R.A.De Mel Mawatha",
+          "href": "https://www.priyanthagems.com/contact-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Colombo 03, Sri Lanka",
+          "href": "https://www.priyanthagems.com/contact-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "+94 2555 5555",
+          "href": "tel:+9425555555",
+          "target": "_self"
+        },
+        {
+          "label": "info@priyanthagems.com",
+          "href": "mailto:info@priyanthagems.com",
+          "target": "_self"
+        },
+        {
+          "label": "Private Appointments",
+          "href": "https://www.priyanthagems.com/contact-us.html",
+          "target": "_blank"
+        },
+        {
+          "label": "Global Export Desk",
+          "href": "https://www.priyanthagems.com/contact-us.html",
+          "target": "_blank"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "label": "Priyantha Gems",
+      "href": "https://www.priyanthagems.com/index.html",
+      "target": "_blank",
+      "src": "/Priyantha%20Gems%20Gold%20Emblem.png"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.priyanthagems.com/",
+      "target": "_blank",
+      "src": "https://assets.21st.dev/42nd/studio/12c4f1eafe17a1ad7179ffc34f5ee1dec4307f22ca76ce6635820e8640809a06/assets/icon-1.svg"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.priyanthagems.com/",
+      "target": "_blank",
+      "src": "https://assets.21st.dev/42nd/studio/12c4f1eafe17a1ad7179ffc34f5ee1dec4307f22ca76ce6635820e8640809a06/assets/icon-2.svg"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.priyanthagems.com/",
+      "target": "_blank",
+      "src": "https://assets.21st.dev/42nd/studio/12c4f1eafe17a1ad7179ffc34f5ee1dec4307f22ca76ce6635820e8640809a06/assets/icon-3.svg"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.priyanthagems.com/",
+      "target": "_blank",
+      "src": "https://assets.21st.dev/42nd/studio/12c4f1eafe17a1ad7179ffc34f5ee1dec4307f22ca76ce6635820e8640809a06/assets/icon-4.svg"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://www.priyanthagems.com/",
+      "target": "_blank",
+      "src": "https://assets.21st.dev/42nd/studio/12c4f1eafe17a1ad7179ffc34f5ee1dec4307f22ca76ce6635820e8640809a06/assets/icon-5.svg"
+    }
+  ]
+}

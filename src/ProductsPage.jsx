@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react'
-<<<<<<< HEAD
-import { Gem, X, Home, User, Menu, ShoppingCart } from 'lucide-react'
-=======
 import { Gem, X, Home, User, Menu, ShoppingCart, ShoppingBag, Check } from 'lucide-react'
->>>>>>> abc0f7b (products fix v2)
 import { TubelightNavBar } from './components/ui/tubelight-navbar.jsx'
 import { SITE as S } from './siteData.js'
 import { PRODUCTS } from './productsData.js'
@@ -100,21 +96,14 @@ export default function ProductsPage() {
     {!shown.length && <p className="shop-empty">No products match your search.</p>}
     {[...new Set(PRODUCTS.map((p) => p.category))].filter((line) => shown.some((p) => p.category === line)).map((line) => <div className="shop-line" key={line}>
       <h2>{TITLES[line] || line}</h2>
-<<<<<<< HEAD
-=======
       <div className="shop-arrows">{[-1, 1].map((d) => <button type="button" key={d} aria-label={(d < 0 ? 'Scroll left in ' : 'Scroll right in ') + line} onClick={(e) => { const row = e.currentTarget.closest('.shop-line').querySelector('.shop-grid'); row.scrollBy({ left: d * row.clientWidth * 0.8, behavior: 'smooth' }) }}>{d < 0 ? '‹' : '›'}</button>)}</div>
->>>>>>> abc0f7b (products fix v2)
       <div className="shop-grid">
         {shown.filter((p) => p.category === line).map((p, i) => <article className="shop-card" key={p.id} style={{ animationDelay: i * 0.1 + 's' }} onPointerMove={tilt} onPointerLeave={(e) => (e.currentTarget.style.transform = '')}>
           <img src={p.image} alt={p.name} />
           <div className="shop-title"><h3>{p.name}</h3><small><Gem size={13} /> Premium Jewelry</small></div>
           <div className="shop-buy">
             <span className="shop-price">{p.price || 'Price on request'}</span>
-<<<<<<< HEAD
-            <button type="button" disabled={cart.includes(p.id)} onClick={() => setCart([...cart, p.id])}><ShoppingCart size={15} /> {cart.includes(p.id) ? 'Added' : 'Add to Cart'}</button>
-=======
             <button type="button" className="buy-icon" title={cart.includes(p.id) ? 'Added' : 'Buy'} aria-label={(cart.includes(p.id) ? 'Added: ' : 'Buy ') + p.name} disabled={cart.includes(p.id)} onClick={() => setCart([...cart, p.id])}>{cart.includes(p.id) ? <Check size={17} /> : <ShoppingBag size={17} />}</button>
->>>>>>> abc0f7b (products fix v2)
           </div>
         </article>)}
       </div>

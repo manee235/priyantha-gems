@@ -1,0 +1,22 @@
+// Edit products here. price: e.g. 'LKR 125,000' (leave '' to show "Price on request")
+export const PRODUCTS = [
+  { id: 1, name: 'Natural Blue Sapphire', category: 'Gemstones', price: '$499.00', image: '/products/hq-13.jpg' },
+  { id: 2, name: 'Elegant Sapphire Ring', category: 'Rings', price: '$349.00', image: '/products/hq-00.jpg' },
+  { id: 3, name: 'Diamond Necklace', category: 'Necklaces', price: '$199.00', image: '/products/hq-06.jpg' },
+  { id: 4, name: 'Sapphire Earrings', category: 'Earrings', price: '$229.00', image: '/products/hq-08.jpg' },
+  { id: 5, name: 'Diamond Bracelet', category: 'Bracelets', price: '$349.00', image: '/products/hq-11.jpg' },
+  { id: 6, name: 'Sapphire Pendant', category: 'Pendants', price: '$299.00', image: '/products/hq-05.jpg' },
+  { id: 7, name: '1/3 CT. T.W. Diamond Engagement Ring in 14K White Gold', category: 'Rings', price: '$879.99', image: '/products/hq-04.jpg' },
+  { id: 8, name: '1/3 CT. T.W. Diamond Engagement Ring in 14K White Gold', category: 'Rings', price: '$879.99', image: '/products/hq-04.jpg' },
+  { id: 9, name: 'Enchanted Disney Villains Evil Queen 1 CT. T.W. Oval Diamond Engagement Ring', category: 'Rings', price: '$3,499.99', image: '/products/hq-04.jpg' },
+  { id: 10, name: '3/4 CT. T.W. Diamond Frame Pendant in 14K White Gold', category: 'Pendants', price: '$1,756.30', image: '/products/hq-06.jpg' },
+  { id: 11, name: 'Ruby Halo Ring', category: 'Rings', price: '$379.00', image: '/products/hq-02.jpg' },
+  { id: 12, name: 'Emerald Ring', category: 'Rings', price: '$329.00', image: '/products/hq-03.jpg' },
+  { id: 13, name: 'Diamond Solitaire Ring', category: 'Rings', price: '$399.00', image: '/products/hq-04.jpg' },
+  { id: 14, name: 'Diamond Drop Earrings', category: 'Earrings', price: '$249.00', image: '/products/hq-07.jpg' },
+  { id: 15, name: 'Diamond Cluster Earrings', category: 'Earrings', price: '$199.00', image: '/products/hq-09.jpg' },
+  { id: 16, name: 'Emerald Drop Earrings', category: 'Earrings', price: '$279.00', image: '/products/hq-10.jpg' },
+  { id: 17, name: 'Gold Bracelet', category: 'Bracelets', price: '$299.00', image: '/products/hq-12.jpg' },
+  { id: 18, name: 'Natural Ruby', category: 'Gemstones', price: '$499.00', image: '/products/hq-14.jpg' },
+  { id: 19, name: 'Natural Emerald', category: 'Gemstones', price: '$459.00', image: '/products/hq-15.jpg' },
+]

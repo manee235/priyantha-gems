@@ -3,6 +3,7 @@ import { Home, User, Gem, Menu, X } from 'lucide-react'
 import { SITE as S } from './siteData.js'
 import { TubelightNavBar } from './components/ui/tubelight-navbar.jsx'
 import FooterNavigation from './sections/footer-navigation/App.jsx'
+import ProductsPage from './ProductsPage.jsx'
 import './sections/footer-navigation/style.css'
 
 const img = (k, w) =>
@@ -19,7 +20,7 @@ const expo = (t) => (t >= 1 ? 1 : t <= 0 ? 0 : 1 - 2 ** (-10 * t))
 const inout = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 const DUR = [1.9, 0.75, 0.5, 3.45, 0.7]
 
-export default function App() {
+function HomePage() {
   const root = useRef()
   const api = useRef({})
   const [navTheme, setNavTheme] = useState('light')
@@ -459,7 +460,7 @@ export default function App() {
             items={[
               { name: 'Home', url: site + 'index.html', icon: Home, onClick: () => api.current.goTop?.() },
               { name: 'About Us', url: site + 'about-us.html', icon: User },
-              { name: 'Products', url: site + 'products.html', icon: Gem },
+              { name: 'Products', url: '/products', icon: Gem },
             ]}
           />
         </div>
@@ -504,7 +505,7 @@ export default function App() {
               <a href={site + 'about-us.html'} onClick={() => setMobileMenuOpen(false)}>
                 <User size={17} /> About Us
               </a>
-              <a href={site + 'products.html'} onClick={() => setMobileMenuOpen(false)}>
+              <a href="/products" onClick={() => setMobileMenuOpen(false)}>
                 <Gem size={17} /> Products
               </a>
             </div>
@@ -521,4 +522,9 @@ export default function App() {
       )}
     </div>
   )
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/$/, '')
+  return path === '/products' || path === '/products.html' ? <ProductsPage /> : <HomePage />
 }

@@ -100,6 +100,15 @@ export default function App() {
         opacity: pos < 2 ? sub(r, 0.8, 0.97) : 0,
       })
 
+      // Hero parallax (scroll depth)
+      el('ghost').style.setProperty('--sy', `${-110 * a}px`)
+      el('ghost').style.setProperty('--sc', `${1 + 0.05 * a}`)
+      el('ghost').style.setProperty('--op', `${1 - sub(uA, 0, 0.48)}`)
+      el('heroLeft').style.setProperty('--sy', `${-190 * a}px`)
+      el('heroLeft').style.setProperty('--op', `${1 - sub(uA, 0, 0.36)}`)
+      el('heroRight').style.setProperty('--sy', `${-145 * a}px`)
+      el('heroRight').style.setProperty('--op', `${1 - sub(uA, 0, 0.4)}`)
+
       all('.line').forEach((l, i) => {
         l.style.opacity = sub(uA, 0.57, 0.6)
         l.style.setProperty('--fill', sub(uA, 0.6 + 0.06 * i, 0.76 + 0.06 * i) * 100 + '%')
@@ -260,9 +269,13 @@ export default function App() {
       },
       pointermove: (e) => {
         if (still || pos || e.pointerType === 'touch') return
+        const nx = e.clientX / innerWidth - 0.5
+        const ny = e.clientY / innerHeight - 0.5
         css('tilt', {
-          transform: `perspective(900px) rotateY(${(e.clientX / innerWidth - 0.5) * 28}deg) rotateX(${(0.5 - e.clientY / innerHeight) * 20}deg)`,
+          transform: `perspective(900px) rotateY(${nx * 28}deg) rotateX(${-ny * 20}deg)`,
         })
+        el('s0').style.setProperty('--px', `${nx * 2}px`)
+        el('s0').style.setProperty('--py', `${ny * 2}px`)
       },
       resize: render,
     }
@@ -308,9 +321,11 @@ export default function App() {
     <div ref={root}>
       <section data-r="s0" className="hero-light">
         <div className="f">
-          <div className="ghost in">{S.ghost}</div>
+          <div data-r="ghost" className="ghost in">
+            {S.ghost}
+          </div>
           <div className="hero-panel">
-            <div className="hero-left in">
+            <div data-r="heroLeft" className="hero-left in">
               <p>
                 <strong>{S.title}</strong> — {S.body}
               </p>
@@ -318,7 +333,7 @@ export default function App() {
                 ABOUT US <span aria-hidden="true">↗ ↗</span>
               </a>
             </div>
-            <div className="hero-right in">
+            <div data-r="heroRight" className="hero-right in">
               <div className="thumb-card">
                 <img src={img('oval', 800)} alt={S.card1} />
               </div>

@@ -6,14 +6,14 @@ section,.top{position:fixed;inset:0;overflow:hidden}
 .f{position:absolute;width:1440px;height:900px;transform-origin:0 0;transform:translate(var(--ox),var(--oy)) scale(var(--s))}
 .f>*,.abs,.card3d>*,.hand img{position:absolute}
 .full,.glow,.refl,.hand img{position:absolute;inset:0;width:100%;height:100%}
-.ghost{top:135px;left:24px;right:24px;text-align:center;font:800 228px/0.9 'Poppins',sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(180deg,rgba(28,30,36,.24) 0%,rgba(28,30,36,.09) 60%,rgba(28,30,36,.03) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7);filter:drop-shadow(0 14px 36px rgba(17,24,39,.09));user-select:none}
+.ghost{top:135px;left:24px;right:24px;text-align:center;font:800 228px/0.9 'Poppins',sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(180deg,rgba(28,30,36,.24) 0%,rgba(28,30,36,.09) 60%,rgba(28,30,36,.03) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7);filter:drop-shadow(0 14px 36px rgba(17,24,39,.09));user-select:none;transform:translate3d(calc(var(--px,0px)*-18),calc(var(--py,0px)*-12 + var(--sy,0px)),0) scale(var(--sc,1));opacity:var(--op,1);transition:transform .2s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
 .hero-panel{left:46px;right:46px;top:372px;bottom:0;background:transparent}
-.hero-left{position:absolute;left:84px;top:114px;width:300px;font-family:'Poppins',sans-serif}
+.hero-left{position:absolute;left:84px;top:114px;width:300px;font-family:'Poppins',sans-serif;transform:translate3d(calc(var(--px,0px)*14),calc(var(--py,0px)*10 + var(--sy,0px)),0);opacity:var(--op,1);transition:transform .2s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
 .hero-left p{font-size:15px;line-height:1.65;color:#2b2e35}
 .hero-left strong{font-weight:600;color:#111}
 .about-link{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;text-decoration:none}
 .about-link:hover{opacity:.65}
-.hero-right{position:absolute;right:112px;top:98px;width:168px;text-align:center}
+.hero-right{position:absolute;right:112px;top:98px;width:168px;text-align:center;transform:translate3d(calc(var(--px,0px)*16),calc(var(--py,0px)*12 + var(--sy,0px)),0);opacity:var(--op,1);transition:transform .2s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
 .thumb-card{width:168px;height:168px;background:transparent;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .thumb-card img{width:88%;height:88%;object-fit:contain}
 .thumb-label{margin-top:16px;font:500 12px/1.2 'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2b2e35}

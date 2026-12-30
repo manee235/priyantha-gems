@@ -44,3 +44,25 @@ html:has(.products-page),html:has(.products-page) body{height:auto;overflow:auto
 /* blurred navbar background after scrolling */
 .shop-navbg{position:fixed;z-index:8;top:0;left:0;right:0;height:max(72px,calc(90px*var(--s)));background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 6px 24px rgba(7,13,28,.08);opacity:0;pointer-events:none;transition:opacity .3s}
 .shop-navbg.show{opacity:1}
+<<<<<<< HEAD
+=======
+
+/* one side-scrolling row per product line */
+.shop-line{position:relative}
+.products-page .shop-line h2{padding-right:90px}
+.shop-arrows{position:absolute;right:0;top:2px;display:flex;gap:8px}
+.shop-arrows button{width:36px;height:36px;border-radius:50%;border:1px solid #dcdfe6;background:#fff;color:#111;font-size:22px;line-height:1;cursor:pointer}
+.shop-arrows button:hover{background:#1c1e24;color:#fff}
+.products-page .shop-line .shop-grid{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 4px 22px;scrollbar-width:thin}
+.shop-line .shop-card{flex:0 0 240px;scroll-snap-align:start}
+.products-page.mob .shop-line .shop-card{flex-basis:185px}
+
+/* icon-only buy button */
+.shop-buy button.buy-icon{width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;transition:background .2s,color .2s,transform .2s}
+.shop-buy button.buy-icon:hover:enabled{background:#b89b5e;color:#fff;transform:scale(1.1)}
+
+/* price and buy button always share one aligned row */
+.shop-buy{flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.shop-price{display:inline-flex;align-items:center;height:38px;padding:0 12px;white-space:nowrap;min-width:0}
+.shop-buy button.buy-icon{flex:0 0 38px;margin-left:0}
+>>>>>>> abc0f7b (products fix v2)
